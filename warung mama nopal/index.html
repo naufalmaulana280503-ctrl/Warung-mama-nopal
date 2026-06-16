@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warung Mama Nopal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">Warung Mama Nopal</div>
+      <nav>
+        <button onclick="showPage(`home`)">Beranda</button>
+        <button onclick="showPage(`digital`)">Pulsa & Token</button>
+        <button class="theme-btn" onclick="toggleTheme()">🌙 Mode Gelap</button>
+        <button class="cart-btn" onclick="showPage(`checkout`)">
+          🛒 Keranjang (<span id="cart-count">0</span>)
+        </button>
+      </nav>
+    </header>
+
+    <div id="home" class="page active">
+      <div class="hero">
+        <h1>Belanja Harian Makin Praktis</h1>
+        <p>
+          Sembako murah, pulsa masuk detik itu juga. Gratis ongkir khusus warga
+          Sektor 5!
+        </p>
+        <button class="cta-btn" onclick="showPage(`digital`)">
+          Mulai Belanja
+        </button>
+      </div>
+
+      <h2>Produk Sembako Pilihan</h2>
+      <div id="sembako-grid" class="product-grid"></div>
+    </div>
+
+    <div id="digital" class="page">
+      <h2>Layanan Digital</h2>
+
+      <div class="digital-form">
+        <h3>📱 Isi Pulsa & Paket Data</h3>
+        <input
+          type="tel"
+          id="phone-number"
+          placeholder="Masukkan Nomor HP (Contoh: 0812...)"
+          oninput="detectProvider()"
+        />
+        <div
+          id="provider-info"
+          class="provider-badge"
+          style="display: none"
+        ></div>
+        <div id="pulsa-options" class="digital-options hidden"></div>
+      </div>
+
+      <div class="digital-form">
+        <h3>⚡ Tagihan & Token PLN</h3>
+        <input
+          type="number"
+          id="id-pln"
+          placeholder="Masukkan ID Pelanggan (Contoh: 5452...)"
+          oninput="detectPLN()"
+        />
+        <div id="pln-detail" style="display: none"></div>
+
+        <div id="pln-tabs" class="tabs hidden">
+          <button
+            class="tab-btn active"
+            id="tab-token"
+            onclick="switchPLNTab(`token`)"
+          >
+            Token
+          </button>
+          <button
+            class="tab-btn"
+            id="tab-pasca"
+            onclick="switchPLNTab(`pascabayar`)"
+          >
+            Pascabayar
+          </button>
+          <button
+            class="tab-btn"
+            id="tab-non"
+            onclick="switchPLNTab(`nontaglis`)"
+          >
+            Non-taglis
+          </button>
+        </div>
+
+        <div id="pln-options" class="digital-options hidden"></div>
+      </div>
+    </div>
+
+    <div id="checkout" class="page">
+      <h2>Selesaikan Pembayaran</h2>
+      <div class="checkout-container">
+        <div style="margin-bottom: 25px">
+          <h3 style="margin-bottom: 10px; color: var(--text)">
+            Informasi Kontak
+          </h3>
+          <input
+            type="email"
+            id="checkout-email"
+            placeholder="Email kamu (Wajib untuk kirim struk)"
+          />
+          <div class="consent-container">
+            <input type="checkbox" id="privacy-consent" />
+            <label for="privacy-consent"
+              >Saya setuju data saya digunakan untuk keperluan pengiriman resi
+              dan pemrosesan pesanan sesuai kebijakan privasi.</label
+            >
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 15px; color: var(--text)">
+            Detail Belanja
+          </h3>
+          <div id="cart-summary"></div>
+
+          <h3 style="margin-top: 25px; color: var(--text)">
+            Pilih Metode Pembayaran
+          </h3>
+          <div class="payment-methods">
+            <button class="pay-btn" onclick="pilihMetode(this)">QRIS</button>
+            <button class="pay-btn" onclick="pilihMetode(this)">OVO</button>
+            <button class="pay-btn" onclick="pilihMetode(this)">GoPay</button>
+            <button class="pay-btn" onclick="pilihMetode(this)">DANA</button>
+          </div>
+
+          <button class="final-checkout" onclick="processCheckout()">
+            Bayar Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Warung Mama Nopal</h4>
+          <p>
+            Melayani kebutuhan sembako dan produk digital dengan cepat dan aman.
+            Gratis ongkir khusus warga Sektor 5, Bekasi.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Informasi Legal</h4>
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+        </div>
+        <div class="footer-section">
+          <h4>Kontak & Bantuan</h4>
+          <p>Email: support@warungmamanopal.com</p>
+          <p>WhatsApp: +62 882-8983-2451</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Warung Mama Nopal. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
